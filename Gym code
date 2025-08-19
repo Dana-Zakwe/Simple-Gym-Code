@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitBunnies-Gym</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: black;
+      color: white;
+      scroll-behavior: smooth;
+    }
+    header {
+      background: linear-gradient(90deg, yellow, pink, green);
+      padding: 20px;
+      text-align: center;
+      font-size: 2.2em;
+      font-weight: bold;
+      color: black;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: black;
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 1.1em;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: yellow;
+    }
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+    h2 {
+      color: yellow;
+      margin-bottom: 20px;
+      font-size: 2em;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .gallery-item {
+      text-align: center;
+    }
+    .gallery img {
+      width: 90%;
+      height: 90%;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+      transition: transform 0.3s ease;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+    .caption {
+      margin-top: 8px;
+      font-size: 0.95em;
+      color: pink;
+    }
+    .membership {
+      background: linear-gradient(45deg, pink, green, yellow);
+      color: black;
+      padding: 30px;
+      border-radius: 12px;
+      margin: 20px auto;
+      width: 90%;
+      max-width: 700px;
+    }
+    button {
+      padding: 12px 20px;
+      background: yellow;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: pink;
+    }
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 450px;
+      color: black;
+      text-align: left;
+      position: relative;
+    }
+    .modal-content h3 {
+      margin-top: 0;
+      text-align: center;
+    }
+    .modal-content label {
+      display: block;
+      margin-top: 10px;
+    }
+    .modal-content input, .modal-content select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 22px;
+      cursor: pointer;
+      color: red;
+    }
+    .show-pass {
+      display: flex;
+      align-items: center;
+      margin-top: 5px;
+      font-size: 0.9em;
+    }
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    footer a {
+      margin: 0 15px;
+      color: yellow;
+      text-decoration: none;
+      font-size: 1.5em;
+    }
+  </style>
+</head>
+<body>
+
+  <header>FitBunnies-Gym</header>
+  <em>Be a Fitness Bunny!!!!</em>
+  
+  <nav>
+    <a href="#facilities">Facilities</a>
+    <a href="#services">Services</a>
+    <a href="#membership">Membership</a>
+  </nav>
+
+  <!-- Facilities Section -->
+  <section id="facilities">
+    <h2>Our Facilities</h2>
+    <p>World-class equipment and training spaces designed to help you reach your goals.</p>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="gym/cadio.jpg" alt="Cardio Zone">
+        <h3>Cardio Zone</h3>
+        <p class="caption">Boost endurance and stamina with treadmills, bikes, and more.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="gym/weights.jpg" alt="Weights Area">
+        <h3>Weights Area</h3>
+        <p class="caption">Strength training with dumbbells, barbells, and machines.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="gym/yoga.jpg" alt="Yoga Studio">
+        <h3>Yoga Studio</h3>
+        <p class="caption">Find balance and flexibility with our peaceful yoga classes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <h2>Our Services</h2>
+    <p>Personalized services to keep you motivated and on track.</p>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="gym/one on one.jpg" alt="One-on-One Training">
+        <h3>One-on-One Training</h3>
+        <p class="caption">Get personalized coaching tailored to your fitness goals.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="gym/group class.jpg" alt="Group Classes">
+        <h3>Group Classes</h3>
+        <p class="caption">Join dynamic and fun classes with like-minded people.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="gym/nutrition.jpg" alt="Nutrition Plans">
+        <h3>Nutrition Plans</h3>
+        <p class="caption">Fuel your body with expert-designed diet plans.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Membership Section -->
+  <section id="membership">
+    <h2>Membership Plans</h2>
+    <div class="membership">
+      <h3>Standard Plan</h3>
+      <p>Access to all gym equipment and group classes.</p>
+      <button onclick="openModal()">Sign Up</button>
+    </div>
+    <div class="membership">
+      <h3>Premium Plan</h3>
+      <p>Includes personal trainer sessions + nutrition guidance.</p>
+      <button onclick="openModal()">Sign Up</button>
+    </div>
+  </section>
+
+  <!-- Modal Sign Up -->
+  <div class="modal" id="signupModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3>Join FitBunnies-Gym</h3>
+      <form id="signupForm">
+        <label for="fname">First Name</label>
+        <input type="text" id="fname" required>
+        
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname" required>
+
+        <label for="age">Age Group</label>
+        <select id="age" required>
+          <option value="">Select Age Group</option>
+          <option>15-18</option>
+          <option>19-25</option>
+          <option>26-40</option>
+          <option>41+</option>
+        </select>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" required>
+        <div class="show-pass">
+          <input type="checkbox" onclick="togglePassword('password')"> Show Password
+        </div>
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" required>
+        <div class="show-pass">
+          <input type="checkbox" onclick="togglePassword('confirmPassword')"> Show Confirm Password
+        </div>
+
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Follow us on</p>
+	<strong>Facebook</strong>
+    <a href="https://www.facebook.com/?_rdc=1&_rdr#" target="_blank">📘</a>
+	<strong>WhatsApp</strong>
+    <a href="https://web.whatsapp.com/" target="_blank">📸</a>
+    <p>copy@ Andiswa Zakwe. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const modal = document.getElementById("signupModal");
+
+    function openModal() {
+      modal.style.display = "flex";
+    }
+    function closeModal() {
+      modal.style.display = "none";
+    }
+    window.onclick = function(e) {
+      if (e.target === modal) closeModal();
+    }
+
+    function togglePassword(fieldId) {
+      const field = document.getElementById(fieldId);
+      field.type = field.type === "password" ? "text" : "password";
+    }
+
+    document.getElementById("signupForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      const regex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{10,}$/;
+      if (!regex.test(password)) {
+        alert("Password must be at least 10 characters, include a capital letter, number, and special character.");
+        return;
+      }
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+      alert("Registration Successful 🎉 Welcome to FitBunnies-Gym!");
+      closeModal();
+    });
+  </script>
+
+</body>
+</html>
